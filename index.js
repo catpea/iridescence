@@ -6,7 +6,33 @@ export class ColorMath {
     return Math.max(min, Math.min(max, value));
   }
 
+  static interpolate(c1, c2, ratio) {
+
+
+    const r = Math.round(c1.r + (c2.r - c1.r) * ratio);
+    const g = Math.round(c1.g + (c2.g - c1.g) * ratio);
+    const b = Math.round(c1.b + (c2.b - c1.b) * ratio);
+
+    return {r, g, b};
+  }
+
+  static mix(original, additive, sensitivity) {
+
+
+  const mixed = {
+    r: Math.round(original.r * (1 - sensitivity) + additive.r * sensitivity),
+    g: Math.round(original.g * (1 - sensitivity) + additive.g * sensitivity),
+    b: Math.round(original.b * (1 - sensitivity) + additive.b * sensitivity)
+  };
+
+    return mixed;
+  }
+
+
+
   static hexToRgb(hex) {
+    if(hex.length == 4) hex = hex + hex.substr(1, 3);
+
     const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
 
     return result
@@ -19,6 +45,7 @@ export class ColorMath {
   }
 
   static rgbToHex(r, g, b) {
+
     return "#" + ((1 << 24) + (parseInt(r) << 16) + (parseInt(g) << 8) + parseInt(b)).toString(16).slice(1);
   }
 
